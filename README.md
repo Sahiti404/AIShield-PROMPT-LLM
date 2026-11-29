@@ -1,76 +1,207 @@
-AIShield – LLM-Based Prompt Security Gateway
-Overview
-AIShield is a defensive security gateway designed to improve the security of Large Language Model (LLM) applications by identifying and filtering potentially malicious or suspicious user prompts before they reach the language model.
+# AIShield – LLM Prompt Security Gateway
 
-As LLM applications become increasingly popular, they are exposed to security risks such as prompt injection, instruction manipulation, and attempts to bypass system-level instructions.
+AIShield is a defensive LLM security gateway designed to identify and filter potentially malicious prompts before they reach a Large Language Model (LLM).
 
-AIShield introduces a validation layer between the user and the LLM to inspect incoming prompts and provide an additional layer of protection.
+The project focuses on improving the security of LLM-based applications by detecting suspicious user inputs, validating prompts, and providing a safer interaction layer between users and AI models.
 
-Key Features
-Prompt Security Detection: Identifies suspicious prompt patterns using rule-based detection.
-Input Validation: Inspects user prompts before processing them through the language model.
-Local LLM Integration: Uses Ollama to run the Gemma 2B model locally.
-API-Based Architecture: Uses FastAPI to handle communication between the frontend and backend.
-Interactive User Interface: Provides a React-based interface for submitting prompts and viewing responses.
-Defensive Prompt Filtering: Helps prevent potentially unsafe instructions from directly reaching the LLM.
-Technology Stack
-Frontend - React.js Backend - Python, FastAPI LLM Framework - LangChain Language Model - Gemma 2B
+## Features
 
-System Architecture
-The application follows a simple request-processing workflow:
+- **Prompt Injection Detection:** Identifies suspicious instructions and potentially malicious prompt patterns.
+- **Prompt Validation:** Examines user inputs before forwarding them to the language model.
+- **Secure LLM Interaction:** Provides a protective layer between users and the underlying LLM.
+- **Backend API:** Uses FastAPI to handle requests and process prompts.
+- **Interactive Frontend:** Provides a React-based interface for user interaction.
+- **Local LLM Integration:** Supports locally hosted models through Ollama.
 
-The user submits a prompt through the React frontend.
-The frontend sends the prompt to the FastAPI backend.
-The backend passes the input through the prompt detection mechanism.
-Suspicious patterns are identified using predefined detection rules.
-Validated prompts are forwarded to the locally hosted LLM.
-The generated response is returned to the frontend.
-Project Workflow
-        User
-         |
-         v
-   React Frontend
-         |
-         v
-    FastAPI Backend
-         |
-         v
-   Prompt Detection
-         |
-     +---+---+
-     |       |
- Suspicious  Validated
-     |       |
-  Rejected   v
-          Ollama
-             |
-             v
-          Gemma 2B
-             |
-             v
-       Generated Response
-             |
-             v
-       React Frontend
-Security Considerations
-AIShield focuses on defensive LLM security practices, including:
+## Technology Stack
 
-Detecting attempts to override previous instructions.
-Identifying suspicious instruction patterns.
-Validating user inputs before LLM processing.
-Adding a security checkpoint to the LLM request pipeline.
-Note: The current rule-based detection approach is not a complete defense against all prompt injection attacks. More advanced detection and evaluation mechanisms can be introduced in future iterations.
+| Component | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript, CSS |
+| Backend | Python, FastAPI |
+| LLM Integration | LangChain, Ollama |
+| Language Model | Gemma 2B |
+| Prompt Detection | Python-based detection logic |
+| Version Control | Git, GitHub |
 
-Future Enhancements
-Expand prompt injection detection using OWASP LLM Top 10 security concepts.
-Introduce a dataset-based approach for evaluating benign and malicious prompts.
-Improve detection accuracy and reduce false positives.
-Explore FAISS-based retrieval for security-related enhancements.
-Add comprehensive security testing and evaluation.
-Improve the frontend with detailed prompt validation feedback.
-Project Goal
-The primary goal of AIShield is to demonstrate how a security gateway can be integrated into an LLM application to inspect user inputs and reduce exposure to prompt-based attacks.
+## Project Architecture
 
-AIShield aims to make LLM applications more secure through input validation, prompt inspection, and controlled interaction with locally hosted language models.
+```text
+                 User
+                   |
+                   v
+          React Frontend
+                   |
+                   v
+             FastAPI Backend
+                   |
+                   v
+          Prompt Security Layer
+                   |
+             Prompt Analysis
+                   |
+          +--------+--------+
+          |                 |
+          v                 v
+     Suspicious          Safe Prompt
+       Prompt                |
+          |                  v
+          v              Ollama LLM
+      Block/Reject           |
+                             v
+                       Model Response
+                             |
+                             v
+                       React Frontend
+```
 
-AIShield – Building a Safer Layer for LLM Applications.
+## Project Structure
+
+```text
+AIShield/
+│
+├── aishield-frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Dashboard.js
+│   │   │   └── Login.js
+│   │   ├── App.js
+│   │   ├── App.css
+│   │   └── index.js
+│   ├── package.json
+│   └── README.md
+│
+├── attack_examples.py
+├── chatbott.py
+├── detector.py
+├── main.py
+├── protected_chatbot.py
+├── secure_chatbot.py
+├── semantic_detector.py
+├── requirements.txt
+└── .gitignore
+```
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Sahiti404/AIShield-PROMPT-LLM.git
+```
+
+```bash
+cd AIShield-PROMPT-LLM
+```
+
+### 2. Set up the Python backend
+
+Create a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Set up Ollama
+
+Install Ollama from:
+
+https://ollama.com/
+
+Download the Gemma 2B model:
+
+```bash
+ollama pull gemma:2b
+```
+
+Ensure Ollama is running before starting the backend.
+
+### 4. Start the backend
+
+```bash
+uvicorn main:app --reload
+```
+
+The FastAPI application should be available at:
+
+```text
+http://127.0.0.1:8000
+```
+
+API documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### 5. Set up the React frontend
+
+Open another terminal:
+
+```bash
+cd aishield-frontend
+```
+
+Install frontend dependencies:
+
+```bash
+npm install
+```
+
+Start the React application:
+
+```bash
+npm start
+```
+
+The frontend should open at:
+
+```text
+http://localhost:3000
+```
+
+## How It Works
+
+1. A user submits a prompt through the React frontend.
+2. The frontend sends the request to the FastAPI backend.
+3. The prompt security layer analyzes the input for suspicious patterns.
+4. Potentially malicious prompts are rejected.
+5. Validated prompts are forwarded to the locally hosted LLM through Ollama.
+6. The generated response is returned to the frontend.
+
+## Security Focus
+
+AIShield explores defensive approaches to common LLM application security risks, particularly:
+
+- Prompt injection
+- Attempts to override system instructions
+- Suspicious instruction patterns
+- Unsafe user input
+
+**Note:** AIShield is an experimental security project. Its detection mechanisms are not guaranteed to identify every malicious prompt and should not be considered a complete production-grade security solution.
+
+## Future Enhancements
+
+- Improve prompt injection detection using more advanced detection techniques.
+- Expand security testing with larger benign and malicious prompt datasets.
+- Integrate OWASP Top 10 for LLM Applications security concepts.
+- Improve detection accuracy and reduce false positives.
+- Add comprehensive security testing and monitoring.
+
+
+---
+
+*AIShield – Building safer interactions with Large Language Models.*
